@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoundCloud Presence — подключение к Chrome</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#27201e;font:17px/1.5 "Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:36px 24px}h1{line-height:1.12;font-size:36px}ol{padding-left:1.8em}li{padding:0 0 16px 8px}li::marker{font-weight:bold;color:#9a3900}h2{font-size:21px;margin:0 0 3px}p{margin:0 0 12px}.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}input,button{font:inherit;padding:8px;border:1px solid #9a8e87;border-radius:6px}input{flex:1;min-width:0}button{background:#843200;color:white;cursor:pointer}summary{cursor:pointer;font-weight:bold}
+</style><main>
+<h1>Подключите SoundCloud к Discord</h1>
+<p>Программа установлена. Осталось один раз добавить расширение в Chrome.</p>
+<ol>
+<li><h2>Откройте страницу расширений</h2>Скопируйте адрес ниже, вставьте его в адресную строку Google Chrome и нажмите Enter.
+<div class="row"><input id="address" aria-label="Адрес страницы расширений" value="chrome://extensions" readonly><button data-copy="address">Скопировать адрес</button></div></li>
+<li><h2>Включите «Режим разработчика»</h2>Переключатель находится справа вверху на странице расширений. Слева вверху появится кнопка <b>«Загрузить распакованное расширение»</b>.</li>
+<li><h2>Укажите папку расширения</h2>Скопируйте путь ниже. Нажмите в Chrome <b>«Загрузить распакованное расширение»</b>. В окне выбора папки нажмите <b>Alt + D</b>, вставьте путь и нажмите <b>Enter</b>, затем <b>«Выбор папки»</b>.
+<div class="row"><input id="folder" aria-label="Папка установленного расширения" readonly><button data-copy="folder">Скопировать путь</button></div></li>
+<li><h2>Включите трек</h2>Откройте настольный Discord. В Chrome обновите вкладку SoundCloud и включите музыку. Через несколько секунд откройте свой профиль в Discord и проверьте название трека.</li>
+</ol>
+<details><summary>Трек не появился?</summary><p>На странице расширений проверьте, включён ли SoundCloud Presence. Если обновляли программу, нажмите значок перезагрузки на карточке расширения и обновите вкладку с треком.</p><p>В меню расширений Chrome нажмите SoundCloud Presence, чтобы посмотреть состояние подключения. В настройках Discord откройте раздел конфиденциальности активности и разрешите показ текущей активности.</p></details>
+<script>
+const path = decodeURIComponent(new URL('extension', location.href).pathname);
+document.getElementById('folder').value = path.replace(/^\/(?=[A-Za-z]:)/,'').replaceAll('/', '\\');
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.onclick = async () => {
+    const field = document.getElementById(button.dataset.copy);
+    field.select();
+    try { await navigator.clipboard.writeText(field.value); button.textContent = 'Скопировано ✓'; }
+    catch { field.focus(); field.select(); button.textContent = 'Нажмите Ctrl + C'; }
+  };
+}
+</script></main></html>
