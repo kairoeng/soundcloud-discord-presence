@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "SoundCloud Presence",
+  "version": "1.1.1",
+  "description": "Текущий трек SoundCloud в Discord",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:18765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://soundcloud.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "soundcloud_ads",
+        "enabled": true,
+        "path": "ad-rules.json"
+      }
+    ]
+  }
+}
