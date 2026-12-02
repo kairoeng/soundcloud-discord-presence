@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoundCloud Presence — подключение к Firefox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#27201e;font:17px/1.5 "Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:36px 24px}h1{line-height:1.12;font-size:36px}ol{padding-left:1.8em}li{padding:0 0 16px 8px}li::marker{font-weight:bold;color:#9a3900}h2{font-size:21px;margin:0 0 3px}p{margin:0 0 12px}.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}input,button{font:inherit;padding:8px;border:1px solid #9a8e87;border-radius:6px}input{flex:1;min-width:0}button{background:#843200;color:white;cursor:pointer}summary{cursor:pointer;font-weight:bold}
+</style><main>
+<h1>Подключите SoundCloud Presence в Firefox</h1>
+<p>Расширение уже на компьютере. Пока у него нет подписи Mozilla, после перезапуска Firefox его нужно загружать снова.</p>
+<ol><li><h2>Откройте «Этот Firefox»</h2>Перейдите на вкладку отладки, открытую установщиком. Если её нет, скопируйте адрес и откройте его в Firefox.
+<div class="row"><input id="address" value="about:debugging#/runtime/this-firefox" readonly><button data-copy="address">Скопировать адрес</button></div></li>
+<li><h2>Загрузите наше расширение</h2>Скопируйте путь ниже. Нажмите «Загрузить временное дополнение…», вставьте путь в поле «Имя файла» и нажмите Enter.
+<div class="row"><input id="folder" aria-label="Файл расширения" readonly><button data-copy="folder">Скопировать путь</button></div></li>
+<li><h2>Включите трек</h2>Откройте настольный Discord, обновите вкладку SoundCloud и включите музыку. В меню расширений Firefox откройте SoundCloud Presence для проверки подключения.</li></ol><script>const path = decodeURIComponent(new URL('firefox/addon/manifest.json', location.href).pathname);
+document.getElementById('folder').value = path.replace(/^\/(?=[A-Za-z]:)/,'').replaceAll('/', '\\');
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.onclick = async () => {
+    const field = document.getElementById(button.dataset.copy);
+    field.select();
+    try { await navigator.clipboard.writeText(field.value); button.textContent = 'Скопировано ✓'; }
+    catch { field.focus(); field.select(); button.textContent = 'Нажмите Ctrl + C'; }
+  };
+}
+</script></main></html>
+
+
+
+
+

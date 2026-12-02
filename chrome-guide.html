@@ -4,13 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#27201e;font:17px/1.5 "Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:36px 24px}h1{line-height:1.12;font-size:36px}ol{padding-left:1.8em}li{padding:0 0 16px 8px}li::marker{font-weight:bold;color:#9a3900}h2{font-size:21px;margin:0 0 3px}p{margin:0 0 12px}.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}input,button{font:inherit;padding:8px;border:1px solid #9a8e87;border-radius:6px}input{flex:1;min-width:0}button{background:#843200;color:white;cursor:pointer}summary{cursor:pointer;font-weight:bold}
 </style><main>
-<h1>Подключите SoundCloud к Discord</h1>
-<details id="firefox"><summary><b>Я использую Firefox</b></summary><p>Если у вас установлено расширение SoundCloud Presence из каталога Mozilla, обновите вкладку SoundCloud и включите трек. При переходе с FireMonkey отключите в нём прежний скрипт SoundCloud Presence.</p><details><summary>Подключить через FireMonkey</summary><ol>
-<li>Откройте в Firefox <a href="https://addons.mozilla.org/firefox/addon/firemonkey/" target="_blank">FireMonkey в каталоге Mozilla</a> и нажмите «Добавить в Firefox».</li>
-<li>Скопируйте адрес ниже, вставьте в адресную строку Firefox и нажмите Enter. В окне FireMonkey подтвердите установку скрипта SoundCloud Presence. Если Firefox показывает текст файла, сохраните его через Ctrl+A и Ctrl+C в редакторе нового пользовательского скрипта FireMonkey: замените шаблон и нажмите «Сохранить».
-<div class="row"><input id="ffpath" aria-label="Адрес скрипта Firefox" readonly><button data-copy="ffpath">Скопировать адрес</button></div></li>
-<li>Обновите вкладку SoundCloud, откройте настольный Discord и включите трек. Скрипт сохраняется при перезапуске Firefox. При удалении программы удалите также скрипт в FireMonkey.</li></ol></details></details>
-<h2>Google Chrome</h2><p>Программа установлена. Осталось один раз добавить расширение в Chrome.</p>
+<h1>Настройка Google Chrome</h1><p>Программа установлена. Осталось один раз добавить расширение в Chrome.</p>
 <ol>
 <li><h2>Откройте страницу расширений</h2>Скопируйте адрес ниже, вставьте его в адресную строку Google Chrome и нажмите Enter.
 <div class="row"><input id="address" aria-label="Адрес страницы расширений" value="chrome://extensions" readonly><button data-copy="address">Скопировать адрес</button></div></li>
@@ -20,10 +14,7 @@
 <li><h2>Включите трек</h2>Откройте настольный Discord. В Chrome обновите вкладку SoundCloud и включите музыку. Через несколько секунд откройте свой профиль в Discord и проверьте название трека.</li>
 </ol>
 <details><summary>Трек не появился?</summary><p>На странице расширений проверьте, включён ли SoundCloud Presence. Если обновляли программу, нажмите значок перезагрузки на карточке расширения и обновите вкладку с треком.</p><p>В меню расширений Chrome нажмите SoundCloud Presence, чтобы посмотреть состояние подключения. В настройках Discord откройте раздел конфиденциальности активности и разрешите показ текущей активности.</p></details>
-<script>
-document.getElementById('ffpath').value = new URL('firefox/SoundCloud-Presence.user.js', location.href).href;
-if (navigator.userAgent.includes('Firefox/')) document.querySelector('#firefox').open = true;
-const path = decodeURIComponent(new URL('extension', location.href).pathname);
+<script>const path = decodeURIComponent(new URL('extension', location.href).pathname);
 document.getElementById('folder').value = path.replace(/^\/(?=[A-Za-z]:)/,'').replaceAll('/', '\\');
 for (const button of document.querySelectorAll('[data-copy]')) {
   button.onclick = async () => {
@@ -34,6 +25,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   };
 }
 </script></main></html>
+
 
 
 
