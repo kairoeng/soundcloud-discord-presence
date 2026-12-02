@@ -1,10 +1,12 @@
-# SoundCloud Presence 1.2.0 для Windows x64
+# SoundCloud Presence 1.3.0 для Windows x64
 
 Слушаете музыку на SoundCloud в Chrome или Firefox? В профиле Discord друзья увидят название трека, исполнителя и обложку. На паузе таймер останавливается.
 
 ## Установка
 
-Скачайте [установщик для Windows x64](https://github.com/kairoeng/soundcloud-discord-presence/releases/download/v1.2.0/SoundCloud-Presence-Setup-1.2.0-x64.exe) и запустите. В комплект входит Node.js. Мост запускается после установки и при каждом входе в Windows. Установщик без цифровой подписи.
+Скачайте [установщик для Windows x64](https://github.com/kairoeng/soundcloud-discord-presence/releases/download/v1.3.0/SoundCloud-Presence-Setup-1.3.0-x64.exe) и запустите. В комплект входит Node.js. Мост запускается после установки и при каждом входе в Windows. Установщик без цифровой подписи.
+
+Собственное расширение Firefox 1.3.0 получает настройки моста автоматически. В релизе доступен ZIP для проверки и отправки в каталог Mozilla. Пока у расширения нет подписи Mozilla, для постоянной установки в обычном Firefox используйте FireMonkey.
 
 Для Firefox раскройте в памятке «Я использую Firefox», установите FireMonkey по ссылке и откройте указанный локальный файл скрипта в Firefox. Он показывает статус и сохраняется после перезапуска. Переключатель блокировки рекламы доступен в версии Chrome.
 
@@ -15,7 +17,3 @@
 ## Сборка
 
 Распакуйте исходники в папку release. Рядом создайте runtime, положите туда node.exe из официальной Windows x64 сборки Node.js v24.20.0 и её LICENSE под именем LICENSE.txt. Запустите ISCC.exe release\setup.iss (Inno Setup 6). Путь для готового файла задан в OutputDir. Локальный ключ генерируется установщиком. Публикуйте исходные шаблоны, не файлы из установленной копии.
-
-
-
-
