@@ -1,11 +1,11 @@
 ﻿[Setup]
 AppName=SoundCloud Presence
-AppVersion=1.1.1
+AppVersion=1.2.0
 DefaultDirName={localappdata}\Programs\SoundCloudPresence
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 OutputDir=..\..\outputs
-OutputBaseFilename=SoundCloud-Presence-Setup-1.1.1-x64
+OutputBaseFilename=SoundCloud-Presence-Setup-1.2.0-x64
 Compression=zip
 UninstallDisplayName=SoundCloud Presence
 DisableProgramGroupPage=yes
@@ -13,16 +13,19 @@ DisableProgramGroupPage=yes
 Source: "..\runtime\node.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\runtime\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "bridge\*.cjs"; DestDir: "{app}\bridge"; Flags: ignoreversion
-Source: "bridge\config.json"; DestDir: "{app}\bridge"; Flags: ignoreversion
+Source: "bridge\config.json"; DestDir: "{app}\bridge"; Flags: onlyifdoesntexist
 Source: "extension\*"; DestDir: "{app}\extension"; Flags: ignoreversion
 Source: "start.vbs"; DestDir: "{app}"; Flags: ignoreversion
 Source: "configure.cjs"; DestDir: "{app}"; Flags: ignoreversion
 Source: "guide.html"; DestDir: "{app}"; Flags: ignoreversion
+Source: "firefox\template.js"; DestDir: "{app}\firefox"; Flags: ignoreversion
+[UninstallDelete]
+Type: files; Name: "{app}\firefox\SoundCloud-Presence.user.js"
 [Icons]
 Name: "{userprograms}\SoundCloud Presence — настройка Chrome"; Filename: "{app}\guide.html"
 Name: "{userstartup}\SoundCloud Presence"; Filename: "{sys}\wscript.exe"; Parameters: """{app}\start.vbs"""
 [Messages]
-FinishedLabel=После закрытия установщика откроется инструкция по подключению Chrome.
+FinishedLabel=После закрытия установщика откроется инструкция для Chrome и Firefox.
 [Code]
 procedure CurStepChanged(CurStep: TSetupStep);
 var
@@ -36,4 +39,5 @@ begin
   if (CurStep = ssDone) and not WizardSilent then
     ShellExec('open', ExpandConstant('{app}\guide.html'), '', '', SW_SHOWNORMAL, ewNoWait, ResultCode);
 end;
+
 

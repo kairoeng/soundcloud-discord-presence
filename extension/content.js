@@ -1,4 +1,4 @@
-(() => {
+function startSampling(send) {
 const text = s => document.querySelector(s)?.textContent?.trim() || '';
 const seconds = t => t.split(':').reduce((a,v)=>a*60+Number(v),0);
 let lastTrack='', lastImage='';
@@ -20,7 +20,7 @@ function sample(){
  if(image)lastImage=image;
  const elapsed=seconds(text('.playbackTimeline__timePassed span[aria-hidden="true"]') || text('.playbackTimeline__timePassed'));
  const duration=seconds(text('.playbackTimeline__duration span[aria-hidden="true"]') || text('.playbackTimeline__duration'));
- chrome.runtime.sendMessage({kind:'presence',data:{title,artist:text('.playbackSoundBadge__lightLink'),url:titleEl?.href,image,elapsed,duration,playing:!!document.querySelector('.playControl.playing')}},()=>void chrome.runtime.lastError);
+ send({title,artist:text('.playbackSoundBadge__lightLink'),url:titleEl?.href,image,elapsed,duration,playing:!!document.querySelector('.playControl.playing')});
 }
 setInterval(sample,5000); sample();
-})();
+}
