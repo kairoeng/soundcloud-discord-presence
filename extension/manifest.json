@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SoundCloud Presence",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "description": "Текущий трек SoundCloud в Discord",
   "permissions": [
     "storage",
@@ -22,7 +22,10 @@
         "https://soundcloud.com/*"
       ],
       "js": [
-        "content.js", "chrome.js"
+        "content.js",
+        "chrome.js",
+        "vendor/peerjs.js",
+        "room.js"
       ]
     }
   ],

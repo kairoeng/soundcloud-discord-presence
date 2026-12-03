@@ -1,4 +1,4 @@
-function startSampling(send) {
+const readSoundCloudPlayer = (() => {
 const text = s => document.querySelector(s)?.textContent?.trim() || '';
 const seconds = t => t.split(':').reduce((a,v)=>a*60+Number(v),0);
 let lastTrack='', lastImage='';
@@ -11,7 +11,7 @@ function artwork(){
  }
  return '';
 }
-function sample(){
+return function sample(){
  const titleEl=document.querySelector('.playbackSoundBadge__titleLink');
  const title=titleEl?.getAttribute('title') || titleEl?.textContent?.trim();
  const track=titleEl?.href || title || '';
@@ -20,7 +20,11 @@ function sample(){
  if(image)lastImage=image;
  const elapsed=seconds(text('.playbackTimeline__timePassed span[aria-hidden="true"]') || text('.playbackTimeline__timePassed'));
  const duration=seconds(text('.playbackTimeline__duration span[aria-hidden="true"]') || text('.playbackTimeline__duration'));
- send({title,artist:text('.playbackSoundBadge__lightLink'),url:titleEl?.href,image,elapsed,duration,playing:!!document.querySelector('.playControl.playing')});
+ return {title,artist:text('.playbackSoundBadge__lightLink'),url:titleEl?.href,image,elapsed,duration,playing:!!document.querySelector('.playControl.playing')};
 }
-setInterval(sample,5000); sample();
+})();
+function startSampling(send) {
+  const sample = () => send(readSoundCloudPlayer());
+  setInterval(sample,5000); sample();
 }
+

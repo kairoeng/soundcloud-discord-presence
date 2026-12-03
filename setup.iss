@@ -1,11 +1,11 @@
 ﻿[Setup]
 AppName=SoundCloud Presence
-AppVersion=1.3.1
+AppVersion=1.4.0
 DefaultDirName={localappdata}\Programs\SoundCloudPresence
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 OutputDir=..\..\outputs
-OutputBaseFilename=SoundCloud-Presence-Setup-1.3.1-x64
+OutputBaseFilename=SoundCloud-Presence-Setup-1.4.0-x64
 Compression=zip
 UninstallDisplayName=SoundCloud Presence
 DisableProgramGroupPage=yes
@@ -23,6 +23,9 @@ Source: "*-guide.html"; DestDir: "{app}"; Flags: ignoreversion
 Source: "firefox\manifest.json"; DestDir: "{app}\firefox\addon"; Flags: ignoreversion
 Source: "firefox\background.js"; DestDir: "{app}\firefox\addon"; Flags: ignoreversion
 Source: "extension\content.js"; DestDir: "{app}\firefox\addon"; Flags: ignoreversion
+Source: "extension\room.js"; DestDir: "{app}\firefox\addon"; Flags: ignoreversion
+Source: "extension\vendor\*"; DestDir: "{app}\extension\vendor"; Flags: ignoreversion
+Source: "extension\vendor\*"; DestDir: "{app}\firefox\addon\vendor"; Flags: ignoreversion
 Source: "extension\chrome.js"; DestDir: "{app}\firefox\addon"; Flags: ignoreversion
 Source: "extension\popup.*"; DestDir: "{app}\firefox\addon"; Flags: ignoreversion
 Source: "extension\ad-rules.json"; DestDir: "{app}\firefox\addon"; Flags: ignoreversion
@@ -82,6 +85,7 @@ begin
   if (CurStep = ssDone) and not WizardSilent then
     OpenGuide;
 end;
+
 
 
 
