@@ -1,0 +1,10 @@
+/extension/relay.js
+/extension/room.js
+/extension/guest-player.js
+/extension/content.js
+/bridge/server.cjs
+/bridge/presence.cjs
+/bridge/presence.test.cjs
+/configure.cjs
+/setup.iss
+/extension/_metadata/

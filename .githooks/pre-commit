@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+blocked=$(git ls-files -ci --exclude-from=.gitignore)
+if [ -n "$blocked" ]; then
+  printf 'Private or excluded files are staged:\n%s\n' "$blocked" >&2
+  exit 1
+fi
